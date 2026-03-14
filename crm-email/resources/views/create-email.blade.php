@@ -2,7 +2,7 @@
 
 @section('content')
 
-<h2 class="mb-4">✉️ Create Email</h2>
+<h2 class="mb-4">✉️ Create Message To</h2>
 <div class="card shadow-sm border-0">
     <div class="card-body">
 
@@ -70,6 +70,10 @@ document.addEventListener("DOMContentLoaded", function () {
                     <input type="text" name="customer_name" class="form-control" required>
                 </div>
                 <div class="mb-3">
+                    <label>PIC</label>
+                    <input type="text" name="pic" class="form-control" required>
+                </div>
+                <div class="mb-3">
                     <label>nomor Whastapp</label>
                     <input type="text" name="customer_phone" class="form-control" required>
                 </div>
@@ -86,6 +90,10 @@ document.addEventListener("DOMContentLoaded", function () {
             <label>Customer Name</label>
             <input type="text" name="customer_name" class="form-control" required>
         </div>
+         <div class="mb-3">
+                    <label>PIC</label>
+                    <input type="text" name="pic" class="form-control" required>
+                </div>
         <div class="mb-3">
                     <label>nomor Whastapp</label>
                     <input type="text" name="customer_phone" class="form-control" required>
@@ -116,6 +124,10 @@ document.addEventListener("DOMContentLoaded", function () {
             <label>Customer Name</label>
             <input type="text" name="customer_name" class="form-control" required>
         </div>
+         <div class="mb-3">
+                    <label>PIC</label>
+                    <input type="text" name="pic" class="form-control" required>
+                </div>
         <div class="mb-3">
                     <label>nomor Whastapp</label>
                     <input type="text" name="customer_phone" class="form-control" required>
@@ -134,6 +146,10 @@ if (selectedText === "Reschedule Service - Confirmed Part Delivery") {
             <label>Customer Name</label>
             <input type="text" name="customer_name" class="form-control" required>
         </div>
+         <div class="mb-3">
+                    <label>PIC</label>
+                    <input type="text" name="pic" class="form-control" required>
+                </div>
         <div class="mb-3">
                     <label>nomor Whastapp</label>
                     <input type="text" name="customer_phone" class="form-control" required>
@@ -161,6 +177,10 @@ if (selectedText === "Service Confirmation - No Parts Required") {
             <label>Customer Name</label>
             <input type="text" name="customer_name" class="form-control" required>
         </div>
+         <div class="mb-3">
+                    <label>PIC</label>
+                    <input type="text" name="pic" class="form-control" required>
+                </div>
         <div class="mb-3">
                     <label>nomor Whastapp</label>
                     <input type="text" name="customer_phone" class="form-control" required>
@@ -188,6 +208,10 @@ if (selectedText === "Service Confirmation - Parts Required") {
             <label>Customer Name</label>
             <input type="text" name="customer_name" class="form-control" required>
         </div>
+         <div class="mb-3">
+                    <label>PIC</label>
+                    <input type="text" name="pic" class="form-control" required>
+                </div>
         <div class="mb-3">
                     <label>nomor Whastapp</label>
                     <input type="text" name="customer_phone" class="form-control" required>
@@ -215,6 +239,10 @@ if (selectedText === "Service Reminder - Upcoming Appointment") {
             <label>Customer Name</label>
             <input type="text" name="customer_name" class="form-control" required>
         </div>
+         <div class="mb-3">
+                    <label>PIC</label>
+                    <input type="text" name="pic" class="form-control" required>
+                </div>
         <div class="mb-3">
                     <label>nomor Whastapp</label>
                     <input type="text" name="customer_phone" class="form-control" required>

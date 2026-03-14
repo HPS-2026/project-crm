@@ -2,7 +2,7 @@
 
 @section('content')
 
-<h2 class="mb-4">📊 CRM Email Dashboard</h2>
+<h2 class="mb-4">📊 CRM Message Dashboard</h2>
 
 <div class="row">
 
@@ -68,7 +68,9 @@
         <table class="table table-striped">
             <thead>
                 <tr>
-                    <th>Case ID</th>    
+                    <th>No</th>    
+                    <th>Case ID</th>
+                    <th>PIC</th>        
                     <th>Customer</th>
                     <th>Email</th>
                     <th>Subject</th>
@@ -78,7 +80,9 @@
             <tbody>
                 @forelse($recentEmails as $email)
                     <tr>
+                        <td>{{ $email->id }}</td>
                         <td>{{ $email->case_id }}</td>
+                        <td>{{ $email->pic }}</td>
                         <td>{{ $email->customer_name }}</td>
                         <td>{{ $email->customer_email }}</td>
                         <td>{{ $email->subject }}</td>

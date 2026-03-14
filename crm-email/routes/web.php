@@ -88,9 +88,9 @@ Route::post('/send-email', function (Request $request) {
     $waBody = $template->wa_body ?? ''; 
 
     $data['sender_name'] = "HP Service Center Semarang";
-    $data['sender_position'] = "Customer Service";
-    $data['company_name'] = "PT. Harmoni Putra Solusindo";
-    $data['sender_phone'] = "08123456789";
+    //$data['sender_position'] = "Customer Service";
+    //$data['company_name'] = "PT. Harmoni Putra Solusindo";
+    //$data['sender_phone'] = "08123456789";
 
     $subject = $template->subject;
     $body = $template->body;
@@ -104,6 +104,8 @@ Route::post('/send-email', function (Request $request) {
     $data['service_date'] = $request->service_date ?? '';
     $data['sender_position2'] = $request->sender_position2 ?? '';
     $data['sender_position3'] = $request->sender_position3 ?? '';
+    $data['pic'] = $request->pic ?? '';
+
 
     foreach($data as $key => $value){
 
@@ -120,18 +122,25 @@ Route::post('/send-email', function (Request $request) {
     // =========================
     if(in_array('email', $channels)){
 
-        Mail::send([], [], function ($message) use ($request, $subject, $body) {
+        $finalBody = $body;
+        dd($body);
 
-            $logoPath = public_path('images/HP.png');
-            $cid = $message->embed($logoPath);
-            $finalBody = str_replace('{{company_logo}}', $cid, $body);
+Mail::send([], [], function ($message) use ($request, $subject, $finalBody) {
 
-            $message->to($request->customer_email)
-                    ->subject($subject)
-                    ->from(config('mail.from.address'), config('mail.from.name'))
-                    ->replyTo('custcare@harmoniputra.com', 'Customer Care')
-                    ->html($finalBody);
-        });
+    $logoPath = public_path('images/logo1.png');
+    $cid = $message->embed($logoPath);
+
+    $finalBody = str_replace('{{company_logo}}', $cid, $finalBody);
+
+    $message->to($request->customer_email)
+            ->bcc([
+                    'fransisca@harmoniputra.com'
+                ])
+            ->subject($subject)
+            ->from(config('mail.from.address'), config('mail.from.name'))
+            ->replyTo('custcare@harmoniputra.com', 'Customer Care')
+            ->html($finalBody);
+});
     }
 
     // =========================
@@ -147,6 +156,7 @@ if(in_array('wa', $channels)){
     ]);
 
     WaLog::create([
+        'pic' => $request->pic,
         'customer_name' => $request->customer_name,
         'customer_phone' => $request->customer_phone,
         'case_id' => $request->workorder,
@@ -158,6 +168,7 @@ if(in_array('wa', $channels)){
     // SIMPAN LOG (tidak berubah)
     // =========================
     EmailLog::create([
+        'pic' => $request->pic,
         'customer_name' => $request->customer_name ?? '-',
         'customer_email' => $request->customer_email,
         'customer_phone' => $request->customer_phone,

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>CRM Email</title>
+    <title>HPS CRM</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body style="background:#f4f6f9;">
@@ -11,23 +11,23 @@
     <!-- SIDEBAR -->
     <div style="width:250px; height:100vh; background:#1e293b;" class="text-white p-3">
 
-        <h4 class="mb-4">CRM Email</h4>
+        <h4 class="mb-4">CRM Massage</h4>
 
         <ul class="nav flex-column">
             <li class="nav-item mb-2">
                 <a href="/dashboard" class="nav-link text-white">
-                    📊 Email Dashboard
+                    📊 Message Dashboard
                 </a>
             </li>
             <li class="nav-item mb-2">
         <a href="/wa-dashboard" class="nav-link text-white">
-            📱 WA Dashboard
+            📱 Whastapp Dashboard
         </a>
     </li>
 
             <li class="nav-item">
                 <a href="/create-email" class="nav-link text-white">
-                    ✉️ Create Email
+                    ✉️ Create Message
                 </a>
             </li>
         </ul>

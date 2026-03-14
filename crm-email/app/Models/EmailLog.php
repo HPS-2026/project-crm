@@ -10,6 +10,7 @@ class EmailLog extends Model
     use HasFactory;
 
     protected $fillable = [
+        'pic',
         'customer_name',
         'customer_email',
         'customer_phone',
